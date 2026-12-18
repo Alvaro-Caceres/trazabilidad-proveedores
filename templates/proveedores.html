@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Proveedores y Certificaciones</h1>
+
+<div class="space-y-4">
+    {% for fila in filas %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="font-semibold">{{ fila.proveedor.nombre }}</p>
+                <p class="text-sm text-gray-500">{{ fila.proveedor.rubro }} · {{ fila.proveedor.contacto }}</p>
+            </div>
+            {% if fila.vigente %}
+            <span class="text-xs font-medium px-2 py-1 rounded bg-green-100 text-green-700">Certificacion vigente</span>
+            {% else %}
+            <span class="text-xs font-medium px-2 py-1 rounded bg-red-100 text-red-700">Sin certificacion vigente</span>
+            {% endif %}
+        </div>
+        <table class="w-full mt-3 text-sm">
+            <thead class="text-left text-gray-400">
+                <tr>
+                    <th class="py-1">Certificado</th>
+                    <th class="py-1">Emision</th>
+                    <th class="py-1">Vencimiento</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in fila.certificados %}
+                <tr class="border-t">
+                    <td class="py-1">{{ c.tipo_certificado }}</td>
+                    <td class="py-1">{{ c.fecha_emision }}</td>
+                    <td class="py-1 {% if c.dias_para_vencer < 0 %}text-red-600 font-medium{% elif c.dias_para_vencer <= 30 %}text-amber-600 font-medium{% endif %}">
+                        {{ c.fecha_vencimiento }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="py-2 text-gray-400">Sin certificados registrados</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

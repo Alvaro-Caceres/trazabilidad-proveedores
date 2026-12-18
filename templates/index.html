@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Dashboard de Trazabilidad</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-sm text-gray-500">Proveedores</p>
+        <p class="text-2xl font-bold">{{ total_proveedores }}</p>
+    </div>
+    <div class="bg-green-600 text-white rounded-lg shadow p-4">
+        <p class="text-sm opacity-80">Con certificacion vigente</p>
+        <p class="text-2xl font-bold">{{ vigentes_count }}</p>
+    </div>
+    <div class="bg-red-600 text-white rounded-lg shadow p-4">
+        <p class="text-sm opacity-80">Sin certificacion vigente</p>
+        <p class="text-2xl font-bold">{{ no_vigentes_count }}</p>
+    </div>
+    <div class="bg-blue-600 text-white rounded-lg shadow p-4">
+        <p class="text-sm opacity-80">Recepciones (90 dias)</p>
+        <p class="text-2xl font-bold">{{ recepciones_90d }}</p>
+    </div>
+</div>
+
+<h2 class="text-lg font-semibold mb-2">Certificados vencidos</h2>
+<table class="w-full bg-white rounded-lg shadow overflow-hidden mb-8 text-sm">
+    <thead class="bg-red-100 text-left">
+        <tr>
+            <th class="p-2">Proveedor</th>
+            <th class="p-2">Certificado</th>
+            <th class="p-2">Vencio</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in vencidos %}
+        <tr class="border-t">
+            <td class="p-2">{{ c.proveedor }}</td>
+            <td class="p-2">{{ c.tipo_certificado }}</td>
+            <td class="p-2 text-red-700 font-medium">{{ c.fecha_vencimiento }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="p-4 text-center text-gray-400">Sin certificados vencidos</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-lg font-semibold mb-2">Certificados por vencer (30 dias)</h2>
+<table class="w-full bg-white rounded-lg shadow overflow-hidden text-sm">
+    <thead class="bg-yellow-100 text-left">
+        <tr>
+            <th class="p-2">Proveedor</th>
+            <th class="p-2">Certificado</th>
+            <th class="p-2">Vence</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in por_vencer %}
+        <tr class="border-t">
+            <td class="p-2">{{ c.proveedor }}</td>
+            <td class="p-2">{{ c.tipo_certificado }}</td>
+            <td class="p-2 text-amber-600 font-medium">{{ c.fecha_vencimiento }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="p-4 text-center text-gray-400">Sin certificados por vencer</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

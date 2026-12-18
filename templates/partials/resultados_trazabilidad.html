@@ -1,0 +1,30 @@
+{% if q %}
+<table class="w-full bg-white rounded-lg shadow overflow-hidden text-sm">
+    <thead class="bg-gray-200 text-left">
+        <tr>
+            <th class="p-2">Lote</th>
+            <th class="p-2">Proveedor</th>
+            <th class="p-2">Producto</th>
+            <th class="p-2">Fecha recepcion</th>
+            <th class="p-2">Cantidad</th>
+            <th class="p-2">Certificado en esa fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in resultados %}
+        <tr class="border-t">
+            <td class="p-2 font-medium">{{ r.recepcion.lote }}</td>
+            <td class="p-2">{{ r.recepcion.proveedor_nombre }}</td>
+            <td class="p-2">{{ r.recepcion.producto }}</td>
+            <td class="p-2">{{ r.recepcion.fecha_recepcion }}</td>
+            <td class="p-2">{{ r.recepcion.cantidad }} {{ r.recepcion.unidad }}</td>
+            <td class="p-2">
+                <span class="text-xs font-medium px-2 py-1 rounded {{ r.estado.clase }}">{{ r.estado.texto }}</span>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="p-4 text-center text-gray-400">Sin resultados para "{{ q }}"</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}

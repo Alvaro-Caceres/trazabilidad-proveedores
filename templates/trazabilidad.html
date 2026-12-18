@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Buscar Trazabilidad</h1>
+<p class="text-sm text-gray-500 mb-4">
+    Busca por numero de lote (ej. LOTE-0001) o por nombre de proveedor.
+</p>
+
+<form hx-get="/trazabilidad/buscar" hx-target="#resultados" hx-trigger="submit" class="flex gap-2 mb-6">
+    <input type="text" name="q" placeholder="Lote o proveedor..."
+           class="flex-1 border rounded p-2" required>
+    <button type="submit" class="bg-slate-800 text-white px-4 py-2 rounded">Buscar</button>
+</form>
+
+<div id="resultados">
+    {% include "partials/resultados_trazabilidad.html" %}
+</div>
+{% endblock %}
